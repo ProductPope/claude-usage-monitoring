@@ -21,19 +21,19 @@ export function DailyChart({ daily, mode }: DailyChartProps) {
   const last30 = daily.slice(-30)
 
   const data = last30.map(d => ({
-    date: new Date(d.date).toLocaleDateString('pl-PL', { month: 'short', day: 'numeric' }),
+    date: new Date(d.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
     'Fresh input': mode === 'tokens' ? d.input : undefined,
     'Cache write': mode === 'tokens' ? d.cache_write : undefined,
     'Cache read': mode === 'tokens' ? d.cache_read : undefined,
     'Output': mode === 'tokens' ? d.output : undefined,
-    'Koszt': mode === 'cost' ? d.cost : undefined,
+    'Cost': mode === 'cost' ? d.cost : undefined,
   }))
 
   return (
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-semibold text-foreground">
-          {mode === 'tokens' ? 'Tokeny dziennie' : 'Koszt dzienny'} (ostatnie 30 dni)
+          {mode === 'tokens' ? 'Daily tokens' : 'Daily cost'} (last 30 days)
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -67,7 +67,7 @@ export function DailyChart({ daily, mode }: DailyChartProps) {
                 <Bar dataKey="Output" stackId="a" fill={COLORS.output} radius={[3,3,0,0]} />
               </>
             ) : (
-              <Bar dataKey="Koszt" fill="#d2a8ff" radius={[3,3,0,0]} />
+              <Bar dataKey="Cost" fill="#d2a8ff" radius={[3,3,0,0]} />
             )}
           </BarChart>
         </ResponsiveContainer>
