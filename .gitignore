@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Claude CLI data (session logs, tokens, memory, settings)
+.claude/
+
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# Session / token files
+*.token
+*.session
+*.key
+*.secret
+*.credentials
+credentials.json
+token.json
+auth.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
