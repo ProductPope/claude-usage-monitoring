@@ -74,8 +74,9 @@ export function LimitsSection({ totals, daily, limits, onLimitsChange }: LimitsS
         {editing ? (
           <div className="space-y-3">
             <div className="space-y-1">
-              <label className="text-xs text-muted-foreground">Monthly limit ($)</label>
+              <label htmlFor="monthly-budget" className="text-xs text-muted-foreground">Monthly limit ($)</label>
               <Input
+                id="monthly-budget"
                 type="number"
                 placeholder="e.g. 50"
                 value={draft.monthlyBudget ?? ''}
@@ -83,8 +84,9 @@ export function LimitsSection({ totals, daily, limits, onLimitsChange }: LimitsS
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs text-muted-foreground">Daily limit ($)</label>
+              <label htmlFor="daily-budget" className="text-xs text-muted-foreground">Daily limit ($)</label>
               <Input
+                id="daily-budget"
                 type="number"
                 placeholder="e.g. 5"
                 value={draft.dailyBudget ?? ''}

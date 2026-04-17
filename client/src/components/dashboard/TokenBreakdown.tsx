@@ -28,13 +28,17 @@ export function TokenBreakdown({ totals }: { totals: Totals }) {
         <CardTitle className="text-sm font-semibold text-foreground">Token Breakdown (all-time)</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="flex h-3 w-full overflow-hidden rounded-full gap-0.5">
+        <div
+          role="img"
+          aria-label={`Token breakdown: ${segments.map(s => `${s.label} ${fmtPct((s.value / total) * 100)}`).join(', ')}`}
+          className="flex h-3 w-full overflow-hidden rounded-full gap-0.5"
+        >
           {segments.map(s => (
             <div
               key={s.label}
               className={s.color}
               style={{ width: `${(s.value / total) * 100}%` }}
-              title={`${s.label}: ${fmt(s.value)} (${fmtPct((s.value / total) * 100)})`}
+              aria-hidden="true"
             />
           ))}
         </div>

@@ -44,6 +44,17 @@ Open **http://localhost:3738**
 > The dashboard reads `~/.claude/projects/` on your machine automatically.
 > Data refreshes on each page load or when you click **Refresh**.
 
+**Tip — one-click launch on Windows:** create a `.bat` file on your desktop:
+
+```bat
+@echo off
+cd /d C:\path\to\claude-usage-monitoring
+start http://localhost:3738
+npm start
+```
+
+Double-click it to start the server and open the dashboard in your browser automatically.
+
 ---
 
 ## Dev mode (hot reload)
@@ -92,3 +103,23 @@ Prices are per 1M tokens. Update `PRICING` in `server.js` if Anthropic changes r
 - **Backend** — Node.js + Express (zero build step)
 - **Frontend** — React 18 + TypeScript + Vite
 - **UI** — Tailwind CSS + shadcn/ui components + Recharts
+
+---
+
+## Lessons learned: AI-generated UI and the accessibility blind spot
+
+This was my first UI project built almost entirely with Claude Code.
+
+The experience was fast — components appeared in seconds, the chart worked on the first try, the layout came together without much friction. But when I stepped back and looked at what was actually generated, I noticed something that bothered me.
+
+Claude had built a functioning dashboard. It had not built an accessible one.
+
+Buttons were missing `aria-pressed`. Form inputs had no programmatic label association — just a visual `<label>` sitting next to an `<input>` with no `htmlFor`. The loading state was invisible to screen readers. Decorative icons were announced. Color was used as the only way to distinguish token types in the breakdown bar. None of this was intentional — it was just the default output when accessibility wasn't part of the prompt.
+
+The pattern is predictable: you ask for a component, Claude generates something that looks right and works with a mouse. Accessibility is never on the critical path, so it never appears unless you ask for it explicitly — and even then, you have to know what to ask.
+
+The fix isn't to audit the output afterward. That's remediation — you're bolting a ramp onto a staircase. The fix is to make accessibility a constraint at generation time, before any code is written.
+
+That's what I built next: **[wcag-for-claude-code](https://github.com/ProductPope/claude-code-wcag)** — a Claude Code `UserPromptSubmit` hook that detects UI context in your prompt and injects the relevant WCAG 2.2 rules before Claude responds. React prompt gets focus management and ARIA rules. CSS prompt gets contrast and motion rules. Python script gets nothing. Zero config, zero runtime dependencies, zero tokens when no UI context is detected.
+
+This dashboard now runs with that hook active. The accessibility issues above are fixed. More importantly, they won't reappear silently in the next component.

@@ -14,6 +14,7 @@ export function ProjectsTable({ projects }: { projects: ProjectEntry[] }) {
       </CardHeader>
       <CardContent className="p-0">
         <Table>
+          <caption className="sr-only">Projects — cost and token usage per project</caption>
           <TableHeader>
             <TableRow className="border-t border-border">
               <TableHead>Project</TableHead>

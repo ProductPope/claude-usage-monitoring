@@ -14,10 +14,14 @@ function CacheRateBar({ read, total }: { read: number; total: number }) {
   const pct = total > 0 ? (read / total) * 100 : 0
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-secondary">
-        <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+      <div
+        role="img"
+        aria-label={`Cache hit rate: ${pct.toFixed(0)}%`}
+        className="h-1.5 w-16 overflow-hidden rounded-full bg-secondary"
+      >
+        <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} aria-hidden="true" />
       </div>
-      <span className="text-xs text-muted-foreground">{pct.toFixed(0)}%</span>
+      <span className="text-xs text-muted-foreground" aria-hidden="true">{pct.toFixed(0)}%</span>
     </div>
   )
 }
@@ -31,6 +35,7 @@ export function SessionsTable({ sessions }: { sessions: SessionEntry[] }) {
       <CardContent className="p-0">
         <div className="max-h-96 overflow-auto">
           <Table>
+            <caption className="sr-only">Recent sessions — model usage, token counts and cost per session</caption>
             <TableHeader>
               <TableRow className="border-t border-border">
                 <TableHead>Date</TableHead>

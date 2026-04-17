@@ -60,7 +60,7 @@ export default function App() {
   if (error) {
     return (
       <div className="flex h-screen items-center justify-center">
-        <div className="text-center space-y-2">
+        <div role="alert" className="text-center space-y-2">
           <p className="text-red-400 font-medium">Error loading data</p>
           <p className="text-sm text-muted-foreground">{error}</p>
           <Button variant="outline" size="sm" onClick={load}>Try again</Button>
@@ -92,25 +92,25 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
           <div className="flex items-center gap-3">
             <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/20">
-              <Activity className="h-4 w-4 text-primary" />
+              <Activity className="h-4 w-4 text-primary" aria-hidden="true" />
             </div>
             <h1 className="text-sm font-semibold">Claude Usage Dashboard</h1>
           </div>
           <div className="flex items-center gap-3">
-            {lastUpdated && (
-              <span className="text-xs text-muted-foreground">Updated: {lastUpdated}</span>
-            )}
+            <div aria-live="polite" aria-atomic="true" className="text-xs text-muted-foreground">
+              {lastUpdated && `Updated: ${lastUpdated}`}
+            </div>
             <Button variant="outline" size="sm" onClick={load} disabled={loading} className="gap-1.5 h-8 text-xs">
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-              Refresh
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              {loading ? 'Refreshing…' : 'Refresh'}
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
+      <main id="main-content" className="mx-auto max-w-7xl space-y-6 px-6 py-6">
         {loading && !data ? (
-          <div className="flex h-64 items-center justify-center text-muted-foreground text-sm">
+          <div role="status" aria-live="polite" className="flex h-64 items-center justify-center text-muted-foreground text-sm">
             Loading data…
           </div>
         ) : data && totals ? (
@@ -188,13 +188,17 @@ export default function App() {
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-semibold">Usage over time</h2>
-                <div className="inline-flex h-8 items-center rounded-lg bg-muted p-1">
+                <div role="group" aria-label="Chart mode" className="inline-flex h-8 items-center rounded-lg bg-muted p-1">
                   <button
+                    type="button"
                     onClick={() => setChartMode('tokens')}
+                    aria-pressed={chartMode === 'tokens'}
                     className={cn('rounded-md px-3 py-1 text-xs font-medium transition-colors', chartMode === 'tokens' ? 'bg-background text-foreground shadow' : 'text-muted-foreground hover:text-foreground')}
                   >Tokens</button>
                   <button
+                    type="button"
                     onClick={() => setChartMode('cost')}
+                    aria-pressed={chartMode === 'cost'}
                     className={cn('rounded-md px-3 py-1 text-xs font-medium transition-colors', chartMode === 'cost' ? 'bg-background text-foreground shadow' : 'text-muted-foreground hover:text-foreground')}
                   >Cost</button>
                 </div>
